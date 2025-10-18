@@ -13,8 +13,8 @@ ESP8266WebServer server(80);
 Adafruit_Fingerprint finger(&Serial);
 
 // محدودهٔ ID برای پیمایش
-const uint16_t MIN_ID = 1;
-const uint16_t MAX_ID = 200;  // بسته به ظرفیت سنسورت تغییر بده
+const uint16_t MIN_ID = 0;
+const uint16_t MAX_ID = 127;  // بسته به ظرفیت سنسور تغییر بدهید
 
 // وضعیت‌های سراسری برای UI
 struct {
@@ -26,7 +26,7 @@ struct {
   uint16_t currentID = 0;  // برای مرجع‌ نگه‌داشتن انتخاب فعلی (سمت سرور)
 } state;
 
-// نگاشت خطا به پیام فارسی
+// بازنویسی خطا به پیام فارسی
 String fpErrorToFarsi(uint8_t code) {
   switch (code) {
     case FINGERPRINT_OK:               return "عملیات موفق";
@@ -449,7 +449,7 @@ void setup(){
   server.on("/enroll",     HTTP_GET, handleEnroll);
   server.on("/identify",   HTTP_GET, handleIdentify);
 
-  // فقط مدیریت الگوها (بدون تصویر)
+  // مدیریت الگوها
   server.on("/tpl/list",   HTTP_GET, handleTplList);
   server.on("/tpl/delete", HTTP_GET, handleTplDelete);
 

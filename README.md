@@ -74,9 +74,12 @@ FingerNode provides a **clean Persian–English bilingual web interface**, showi
 4. Upload the code to NodeMCU.  
 5. Open Serial Monitor at **115200 baud** to see logs.
 
+📝 Note: If you share RX and TX pins with the fingerprint sensor, the serial logs will not work.
+
 If Wi-Fi connection fails within 20 seconds, FingerNode will start in **Access Point mode** with:
 ```
 SSID: FP-NodeMCU
+PASSWORD: ChangeMe_1234
 IP:   192.168.4.1
 ```
 
@@ -94,6 +97,10 @@ or
 ```
 http://192.168.4.1/
 ```
+
+
+📝 If you can't find the device IP, use an IP scanner (for example: Fing on mobile, Advanced IP Scanner on Windows, or Angry IP Scanner) to discover the device on your network.
+
 
 3. You’ll see the management dashboard.
 
@@ -144,8 +151,8 @@ http://192.168.4.1/
 
 | Name | Default | Description |
 |------|----------|-------------|
-| `MIN_ID` | 1 | Minimum ID allowed |
-| `MAX_ID` | 200 | Maximum ID (sensor dependent) |
+| `MIN_ID` | 0 | Minimum ID allowed |
+| `MAX_ID` | 127 | Maximum ID (sensor dependent) |
 | `Serial Baud` | 57600 | Communication baud rate |
 | `Wi-Fi Timeout` | 20s | Time before switching to AP mode |
 
@@ -171,7 +178,7 @@ http://192.168.4.1/
 - Passwords in source code should be replaced with secure credentials before release.  
 - For better security, add password protection to the AP mode:
   ```cpp
-  WiFi.softAP("FP-NodeMCU", "StrongPass1234");
+  WiFi.softAP("FP-NodeMCU", "ChangeMe_1234");
   ```
 
 ---
@@ -182,11 +189,10 @@ http://192.168.4.1/
 FingerNode/
 │
 ├── src/
-│   └── main.cpp           # Core firmware (ESP8266 + AS608 logic)
+│   └── main.ino           # Core firmware (ESP8266 + AS608 logic)
 │
 ├── README.md              # This documentation
-├── LICENSE                # License (MIT)
-└── assets/                # Optional screenshots, UI previews
+└── LICENSE                # License (MIT)
 ```
 
 ---
